@@ -33,7 +33,8 @@ class HostCompatTest {
         assertTrue(HostCompat.isOlderThanBaseline("0.11.3"))
         assertTrue(HostCompat.isOlderThanBaseline("0.10.3"))
         assertTrue(HostCompat.isOlderThanBaseline("0.14.0"))
-        assertFalse(HostCompat.isOlderThanBaseline("0.14.1"))
+        assertTrue(HostCompat.isOlderThanBaseline("0.14.1"))
+        assertFalse(HostCompat.isOlderThanBaseline("0.14.4"))
         assertFalse(HostCompat.isOlderThanBaseline("1.0.0"))
     }
 
@@ -47,7 +48,8 @@ class HostCompatTest {
     fun hintOnlyForOlderHosts() {
         assertNotNull(HostCompat.hint("0.13.0"))
         assertNotNull(HostCompat.hint("0.13.2"))
-        assertNull(HostCompat.hint("0.14.1"))
+        assertNotNull(HostCompat.hint("0.14.1"))
+        assertNull(HostCompat.hint("0.14.4"))
         val hint = HostCompat.hint("0.9.9")
         assertTrue(hint != null && hint.contains(HostCompat.BASELINE))
     }

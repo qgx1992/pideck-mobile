@@ -28,7 +28,7 @@ class LiveStateTest {
     fun `live state decodes`() {
         val token = token()
         assumeTrue("本机没有桌面端设置，跳过", token != null)
-        val base = System.getenv("PIDECK_BASE") ?: "http://10.10.0.172:8765"
+        val base = System.getenv("PIDECK_BASE") ?: "http://127.0.0.1:8765"
 
         val client = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(10, TimeUnit.SECONDS).build()
         val request = Request.Builder()
@@ -36,9 +36,15 @@ class LiveStateTest {
             .header("authorization", "Bearer $token")
             .get()
             .build()
-        val body = client.newCall(request).execute().use { response ->
-            assertTrue("HTTP ${response.code}", response.isSuccessful)
-            response.body!!.string()
+        // 桌面端没在跑时跳过，而不是报红：这台机器上装过 PiDeck 不代表此刻服务活着。
+        val body = try {
+            client.newCall(request).execute().use { response ->
+                assertTrue("HTTP ${response.code}", response.isSuccessful)
+                response.body!!.string()
+            }
+        } catch (e: java.io.IOException) {
+            assumeTrue("桌面端没在跑（$base），跳过：${e.message}", false)
+            return
         }
 
         val state = PideckJson.decodeFromString(PideckState.serializer(), body)

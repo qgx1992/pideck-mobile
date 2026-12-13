@@ -1,3 +1,11 @@
+## 0.5.80 — 2026-12-13
+
+适配基线 0.14.1 → 0.14.4（桌面端 0.14.4 / pi CLI 1.10.0）
+
+- 对账：路由 26 条无增删；`/api/state` 返回对象逐字节相同；`toPublicSession` 相同；`buildComposerPromptSubmission` 逐字相同；agentMessage 新增的 4 处引用都在自动化任务与 provider 协议侧（`item/agentMessage/delta`），不经过手机调用的路由。
+- pi CLI 1.8–1.10 无 Breaking Changes：新增 MCP 2026-07-28、llama.cpp 思考档、Google AI Ultra 登录、GPT-6.3 Astra、codemode `api()` 与 `pi.appendUsage()`，均属宿主/CLI 侧。
+- `LiveStateTest` 默认地址改 127.0.0.1，桌面端没在跑时改为跳过而不是报红。
+
 ## 0.5.79 — 2026-11-30
 
 适配基线 0.13.2 → 0.14.1
